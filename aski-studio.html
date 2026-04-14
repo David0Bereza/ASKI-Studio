@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASKI Studio — Преміум ремонт приміщень</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --gold:#c9a84c;
+    --gold-light:#e8c97a;
+    --dark:#0a0a0a;
+    --dark2:#111111;
+    --dark3:#1a1a1a;
+    --dark4:#222222;
+    --text:#f5f5f0;
+    --text-muted:#9a9a8a;
+    --border:rgba(201,168,76,0.2);
+  }
+  html{scroll-behavior:smooth;}
+  body{background:var(--dark);color:var(--text);font-family:'Georgia',serif;line-height:1.7;}
+  a{color:inherit;text-decoration:none;}
+
+  /* HEADER */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(10,10,10,0.95);
+    border-bottom:1px solid var(--border);
+    backdrop-filter:blur(12px);
+  }
+  .header-inner{
+    max-width:1200px;margin:0 auto;padding:0 2rem;
+    display:flex;align-items:center;justify-content:space-between;
+    height:72px;
+  }
+  .logo{display:flex;align-items:center;gap:12px;}
+  .logo svg{width:36px;height:36px;}
+  .logo-text{
+    font-family:'Georgia',serif;
+    font-size:18px;letter-spacing:0.15em;
+    color:var(--text);font-weight:400;
+  }
+  nav{display:flex;gap:2rem;}
+  nav a{
+    font-family:'Arial',sans-serif;
+    font-size:13px;letter-spacing:0.1em;
+    color:var(--text-muted);
+    text-transform:uppercase;
+    transition:color 0.3s;
+  }
+  nav a:hover{color:var(--gold);}
+  .nav-cta{
+    background:transparent;
+    border:1px solid var(--gold);
+    color:var(--gold) !important;
+    padding:8px 20px;
+    font-size:12px !important;
+    letter-spacing:0.12em;
+    cursor:pointer;
+    transition:all 0.3s;
+  }
+  .nav-cta:hover{background:var(--gold);color:var(--dark) !important;}
+
+  /* SECTIONS */
+  section{padding:100px 2rem;}
+  .container{max-width:1200px;margin:0 auto;}
+
+  /* LABELS */
+  .section-label{
+    font-family:'Arial',sans-serif;
+    font-size:11px;letter-spacing:0.25em;
+    color:var(--gold);text-transform:uppercase;
+    margin-bottom:1rem;
+  }
+  .section-title{
+    font-size:clamp(2rem,4vw,3.2rem);
+    font-weight:400;line-height:1.2;
+    color:var(--text);
+  }
+  .divider{
+    width:48px;height:1px;
+    background:var(--gold);
+    margin:1.5rem 0;
+  }
+
+  /* HERO */
+  #hero{
+    min-height:100vh;padding:0 2rem;
+    display:flex;align-items:center;
+    background:var(--dark);
+    position:relative;overflow:hidden;
+  }
+  #hero::before{
+    content:'';position:absolute;
+    top:-20%;right:-10%;
+    width:60%;height:120%;
+    background:radial-gradient(ellipse at center, rgba(201,168,76,0.06) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-inner{max-width:1200px;margin:0 auto;width:100%;}
+  .hero-tag{
+    display:inline-block;
+    font-family:'Arial',sans-serif;
+    font-size:11px;letter-spacing:0.3em;
+    color:var(--gold);text-transform:uppercase;
+    border:1px solid var(--border);
+    padding:8px 20px;margin-bottom:2.5rem;
+  }
+  .hero-title{
+    font-size:clamp(2.5rem,6vw,5rem);
+    font-weight:400;line-height:1.1;
+    max-width:700px;margin-bottom:1.5rem;
+  }
+  .hero-title span{color:var(--gold);}
+  .hero-sub{
+    font-family:'Arial',sans-serif;
+    font-size:16px;color:var(--text-muted);
+    max-width:480px;line-height:1.8;
+    margin-bottom:3rem;
+  }
+  .btn-primary{
+    display:inline-block;
+    background:var(--gold);color:var(--dark);
+    font-family:'Arial',sans-serif;
+    font-size:12px;letter-spacing:0.15em;
+    text-transform:uppercase;
+    padding:16px 40px;
+    border:none;cursor:pointer;
+    transition:background 0.3s;
+  }
+  .btn-primary:hover{background:var(--gold-light);}
+  .btn-outline{
+    display:inline-block;
+    background:transparent;
+    border:1px solid var(--gold);
+    color:var(--gold);
+    font-family:'Arial',sans-serif;
+    font-size:12px;letter-spacing:0.15em;
+    text-transform:uppercase;
+    padding:15px 40px;
+    cursor:pointer;
+    transition:all 0.3s;
+    margin-left:1rem;
+  }
+  .btn-outline:hover{background:var(--gold);color:var(--dark);}
+  .hero-stats{
+    display:flex;gap:3rem;margin-top:4rem;
+    border-top:1px solid var(--border);
+    padding-top:2rem;
+  }
+  .stat-item{}
+  .stat-num{
+    font-size:2rem;font-weight:400;
+    color:var(--gold);letter-spacing:0.05em;
+    display:block;
+  }
+  .stat-label{
+    font-family:'Arial',sans-serif;
+    font-size:12px;color:var(--text-muted);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+
+  /* FOR WHOM */
+  #for-whom{background:var(--dark2);}
+  .audience-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:1px;background:var(--border);
+    border:1px solid var(--border);
+    margin-top:3rem;
+  }
+  .audience-card{
+    background:var(--dark2);
+    padding:2.5rem 2rem;
+    transition:background 0.3s;
+  }
+  .audience-card:hover{background:var(--dark3);}
+  .audience-icon{
+    width:48px;height:48px;
+    border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:1.5rem;
+    color:var(--gold);font-size:20px;
+  }
+  .audience-card h3{
+    font-size:18px;font-weight:400;
+    margin-bottom:0.75rem;
+    color:var(--text);
+  }
+  .audience-card p{
+    font-family:'Arial',sans-serif;
+    font-size:14px;color:var(--text-muted);
+    line-height:1.7;
+  }
+
+  /* SERVICES */
+  #services{background:var(--dark);}
+  .services-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+    gap:1.5rem;margin-top:3rem;
+  }
+  .service-card{
+    border:1px solid var(--border);
+    padding:2.5rem;
+    position:relative;overflow:hidden;
+    transition:border-color 0.3s;
+  }
+  .service-card::before{
+    content:'';position:absolute;
+    top:0;left:0;width:3px;height:0;
+    background:var(--gold);
+    transition:height 0.4s;
+  }
+  .service-card:hover{border-color:var(--gold);}
+  .service-card:hover::before{height:100%;}
+  .service-num{
+    font-family:'Arial',sans-serif;
+    font-size:11px;letter-spacing:0.2em;
+    color:var(--gold);margin-bottom:1rem;
+  }
+  .service-card h3{
+    font-size:22px;font-weight:400;
+    margin-bottom:1rem;line-height:1.3;
+  }
+  .service-card p{
+    font-family:'Arial',sans-serif;
+    font-size:14px;color:var(--text-muted);
+    line-height:1.8;
+  }
+  .service-tags{
+    display:flex;flex-wrap:wrap;gap:8px;
+    margin-top:1.5rem;
+  }
+  .tag{
+    font-family:'Arial',sans-serif;
+    font-size:11px;letter-spacing:0.08em;
+    color:var(--text-muted);
+    border:1px solid var(--border);
+    padding:4px 12px;
+  }
+
+  /* ADVANTAGES */
+  #advantages{background:var(--dark3);}
+  .adv-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:2rem;margin-top:3rem;
+  }
+  .adv-item{border-top:1px solid var(--border);padding-top:1.5rem;}
+  .adv-item h3{
+    font-size:18px;font-weight:400;
+    margin-bottom:0.75rem;color:var(--text);
+  }
+  .adv-item p{
+    font-family:'Arial',sans-serif;
+    font-size:14px;color:var(--text-muted);line-height:1.7;
+  }
+
+  /* HOW IT WORKS */
+  #how{background:var(--dark);}
+  .steps{margin-top:3rem;display:flex;flex-direction:column;gap:0;}
+  .step{
+    display:grid;grid-template-columns:80px 1fr;
+    gap:2rem;align-items:start;
+    padding:2rem 0;
+    border-bottom:1px solid var(--border);
+    position:relative;
+  }
+  .step:last-child{border-bottom:none;}
+  .step-num{
+    font-size:3rem;font-weight:400;
+    color:var(--border);line-height:1;
+    font-family:'Georgia',serif;
+  }
+  .step-content h3{
+    font-size:20px;font-weight:400;
+    margin-bottom:0.5rem;color:var(--text);
+  }
+  .step-content p{
+    font-family:'Arial',sans-serif;
+    font-size:14px;color:var(--text-muted);line-height:1.7;
+  }
+
+  /* RESULTS */
+  #results{background:var(--dark2);}
+  .results-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:1px;background:var(--border);
+    border:1px solid var(--border);
+    margin-top:3rem;
+  }
+  .result-card{
+    background:var(--dark2);
+    padding:3rem 2rem;text-align:center;
+  }
+  .result-num{
+    font-size:3.5rem;font-weight:400;
+    color:var(--gold);display:block;
+    line-height:1;margin-bottom:0.75rem;
+  }
+  .result-label{
+    font-family:'Arial',sans-serif;
+    font-size:13px;color:var(--text-muted);
+    letter-spacing:0.08em;line-height:1.5;
+    text-transform:uppercase;
+  }
+
+  /* CONTACT */
+  #contact{background:var(--dark);}
+  .contact-wrap{
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:4rem;margin-top:3rem;
+  }
+  .contact-info h3{
+    font-size:24px;font-weight:400;
+    margin-bottom:1.5rem;color:var(--text);
+  }
+  .contact-info p{
+    font-family:'Arial',sans-serif;
+    font-size:14px;color:var(--text-muted);
+    line-height:1.8;margin-bottom:2rem;
+  }
+  .contact-links{display:flex;flex-direction:column;gap:1rem;}
+  .contact-link{
+    display:flex;align-items:center;gap:12px;
+    font-family:'Arial',sans-serif;
+    font-size:14px;color:var(--text-muted);
+    transition:color 0.3s;
+  }
+  .contact-link:hover{color:var(--gold);}
+  .contact-link svg{width:18px;height:18px;flex-shrink:0;}
+  .social-row{display:flex;gap:1rem;margin-top:2rem;}
+  .social-btn{
+    border:1px solid var(--border);
+    padding:10px 20px;
+    font-family:'Arial',sans-serif;
+    font-size:12px;letter-spacing:0.1em;
+    color:var(--text-muted);
+    text-transform:uppercase;
+    transition:all 0.3s;
+  }
+  .social-btn:hover{border-color:var(--gold);color:var(--gold);}
+
+  /* FORM */
+  .form-wrap{
+    background:var(--dark3);
+    border:1px solid var(--border);
+    padding:2.5rem;
+  }
+  .form-title{
+    font-size:20px;font-weight:400;
+    margin-bottom:1.5rem;color:var(--text);
+  }
+  .form-group{margin-bottom:1.25rem;}
+  .form-group label{
+    display:block;
+    font-family:'Arial',sans-serif;
+    font-size:11px;letter-spacing:0.15em;
+    color:var(--text-muted);text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  .form-group input,.form-group textarea{
+    width:100%;background:var(--dark);
+    border:1px solid var(--border);
+    color:var(--text);
+    font-family:'Arial',sans-serif;font-size:14px;
+    padding:12px 16px;
+    outline:none;
+    transition:border-color 0.3s;
+  }
+  .form-group input:focus,.form-group textarea:focus{
+    border-color:var(--gold);
+  }
+  .form-group textarea{resize:vertical;min-height:100px;}
+  .form-submit{
+    width:100%;
+    background:var(--gold);color:var(--dark);
+    border:none;cursor:pointer;
+    font-family:'Arial',sans-serif;
+    font-size:12px;letter-spacing:0.15em;
+    text-transform:uppercase;
+    padding:16px;
+    transition:background 0.3s;
+  }
+  .form-submit:hover{background:var(--gold-light);}
+
+  /* FAQ */
+  #faq{background:var(--dark3);}
+  .faq-list{margin-top:3rem;}
+  .faq-item{
+    border-bottom:1px solid var(--border);
+    overflow:hidden;
+  }
+  .faq-q{
+    width:100%;background:none;border:none;
+    text-align:left;cursor:pointer;
+    padding:1.5rem 0;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:1rem;
+  }
+  .faq-q span{
+    font-size:17px;font-weight:400;
+    color:var(--text);line-height:1.4;
+  }
+  .faq-icon{
+    color:var(--gold);font-size:20px;
+    flex-shrink:0;transition:transform 0.3s;
+    line-height:1;
+  }
+  .faq-item.open .faq-icon{transform:rotate(45deg);}
+  .faq-a{
+    max-height:0;overflow:hidden;
+    transition:max-height 0.4s ease;
+  }
+  .faq-item.open .faq-a{max-height:300px;}
+  .faq-a p{
+    font-family:'Arial',sans-serif;
+    font-size:14px;color:var(--text-muted);
+    line-height:1.8;padding-bottom:1.5rem;
+  }
+
+  /* FOOTER */
+  footer{
+    background:var(--dark2);
+    border-top:1px solid var(--border);
+    padding:3rem 2rem;
+  }
+  .footer-inner{
+    max-width:1200px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:2rem;flex-wrap:wrap;
+  }
+  .footer-logo{display:flex;align-items:center;gap:10px;}
+  .footer-logo svg{width:28px;height:28px;}
+  .footer-logo-text{
+    font-family:'Georgia',serif;
+    font-size:14px;letter-spacing:0.15em;
+    color:var(--text-muted);
+  }
+  .footer-copy{
+    font-family:'Arial',sans-serif;
+    font-size:12px;color:var(--text-muted);
+    letter-spacing:0.05em;
+  }
+  .footer-links{display:flex;gap:1.5rem;}
+  .footer-links a{
+    font-family:'Arial',sans-serif;
+    font-size:12px;color:var(--text-muted);
+    letter-spacing:0.08em;
+    transition:color 0.3s;
+  }
+  .footer-links a:hover{color:var(--gold);}
+
+  @media(max-width:768px){
+    nav{display:none;}
+    .contact-wrap{grid-template-columns:1fr;}
+    .hero-stats{flex-wrap:wrap;gap:1.5rem;}
+    section{padding:70px 1.5rem;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 2L32 10V26L18 34L4 26V10L18 2Z" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+        <path d="M18 8L26 13V23L18 28L10 23V13L18 8Z" stroke="#c9a84c" stroke-width="1" fill="none" opacity="0.5"/>
+        <path d="M14 16H22M14 20H20" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-text">ASKI STUDIO</span>
+    </div>
+    <nav>
+      <a href="#services">Послуги</a>
+      <a href="#how">Як ми працюємо</a>
+      <a href="#results">Результати</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" class="nav-cta">Зв'язатись</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Преміум ремонт у Польщі</div>
+    <h1 class="hero-title">Простори, що <span>відображають</span> ваш стиль</h1>
+    <p class="hero-sub">Комплексне оздоблення житлових та комерційних приміщень з бездоганною якістю та увагою до деталей.</p>
+    <div>
+      <a href="#contact" class="btn-primary">Залишити заявку</a>
+      <a href="#services" class="btn-outline">Наші послуги</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">5+</span>
+        <span class="stat-label">Років на ринку</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">5000+</span>
+        <span class="stat-label">м² реалізованих</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">2</span>
+        <span class="stat-label">Сфери застосування</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHOM -->
+<section id="for-whom">
+  <div class="container">
+    <p class="section-label">Для кого</p>
+    <h2 class="section-title">Кому підходять наші послуги</h2>
+    <div class="divider"></div>
+    <div class="audience-grid">
+      <div class="audience-card">
+        <div class="audience-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        </div>
+        <h3>Власники квартир</h3>
+        <p>Ті, хто хоче створити сучасний комфортний простір для проживання з преміальним оздобленням.</p>
+      </div>
+      <div class="audience-card">
+        <div class="audience-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3>Власники бізнесу</h3>
+        <p>Підприємці, яким потрібне представницьке оздоблення офісів, ресторанів, магазинів та інших комерційних приміщень.</p>
+      </div>
+      <div class="audience-card">
+        <div class="audience-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        </div>
+        <h3>Інвестори в нерухомість</h3>
+        <p>Ті, хто хоче підвищити вартість об'єктів нерухомості завдяки якісному ремонту та оздобленню.</p>
+      </div>
+      <div class="audience-card">
+        <div class="audience-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <h3>Нові власники</h3>
+        <p>Люди, що нещодавно придбали нерухомість та шукають надійного підрядника для комплексного оздоблення "під ключ".</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <p class="section-label">Послуги</p>
+    <h2 class="section-title">Що ми пропонуємо</h2>
+    <div class="divider"></div>
+    <div class="services-grid">
+      <div class="service-card">
+        <p class="service-num">01</p>
+        <h3>Комплексне оздоблення житлових приміщень</h3>
+        <p>Повний цикл ремонтних та оздоблювальних робіт у квартирах та будинках — від чорнового до фінішного оздоблення з преміальними матеріалами.</p>
+        <div class="service-tags">
+          <span class="tag">Квартири</span>
+          <span class="tag">Будинки</span>
+          <span class="tag">Апартаменти</span>
+          <span class="tag">Під ключ</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <p class="service-num">02</p>
+        <h3>Комплексне оздоблення нежитлових приміщень</h3>
+        <p>Професійне оздоблення комерційних об'єктів: офісів, ресторанів, магазинів, готелів — з дотриманням усіх норм та стандартів.</p>
+        <div class="service-tags">
+          <span class="tag">Офіси</span>
+          <span class="tag">Ресторани</span>
+          <span class="tag">Магазини</span>
+          <span class="tag">Готелі</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section id="advantages">
+  <div class="container">
+    <p class="section-label">Переваги</p>
+    <h2 class="section-title">Чому обирають нас</h2>
+    <div class="divider"></div>
+    <div class="adv-grid">
+      <div class="adv-item">
+        <h3>Досвід 5+ років</h3>
+        <p>Понад п'ять років успішної роботи на польському ринку та глибоке знання місцевих стандартів.</p>
+      </div>
+      <div class="adv-item">
+        <h3>Преміум матеріали</h3>
+        <p>Використовуємо лише перевірені матеріали провідних виробників для довговічного результату.</p>
+      </div>
+      <div class="adv-item">
+        <h3>Фіксована ціна</h3>
+        <p>Узгоджуємо вартість до початку робіт — без сюрпризів та прихованих доплат в процесі.</p>
+      </div>
+      <div class="adv-item">
+        <h3>Здача вчасно</h3>
+        <p>Чітко дотримуємось погодженого графіку — ваш об'єкт буде готовий у строк.</p>
+      </div>
+      <div class="adv-item">
+        <h3>Повний комплекс</h3>
+        <p>Беремо на себе весь процес від консультації до фінального прибирання після ремонту.</p>
+      </div>
+      <div class="adv-item">
+        <h3>Індивідуальний підхід</h3>
+        <p>Кожен проєкт — унікальний. Адаптуємо рішення під ваші потреби та естетику.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <p class="section-label">Процес</p>
+    <h2 class="section-title">Як проходить робота</h2>
+    <div class="divider"></div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h3>Клієнт залишає заявку або телефонує</h3>
+          <p>Ви зв'язуєтесь з нами зручним для вас способом — через форму на сайті, телефон або email.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h3>Уточнюємо деталі та консультуємо</h3>
+          <p>Обговорюємо ваші побажання, особливості об'єкту та відповідаємо на всі запитання щодо матеріалів і термінів.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h3>Узгоджуємо обсяг робіт і вартість</h3>
+          <p>Формуємо детальний кошторис та графік виконання. Підписуємо договір із фіксованою ціною.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <h3>Починаємо виконання роботи</h3>
+          <p>Команда фахівців приступає до роботи. Ви маєте можливість відстежувати прогрес на кожному етапі.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">05</div>
+        <div class="step-content">
+          <h3>Здаємо готовий результат</h3>
+          <p>Проводимо фінальний огляд разом з вами та передаємо об'єкт в ідеальному стані.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="container">
+    <p class="section-label">Цифри</p>
+    <h2 class="section-title">Результати в числах</h2>
+    <div class="divider"></div>
+    <div class="results-grid">
+      <div class="result-card">
+        <span class="result-num">5+</span>
+        <span class="result-label">Років на польському ринку</span>
+      </div>
+      <div class="result-card">
+        <span class="result-num">5000+</span>
+        <span class="result-label">м² успішно реалізованих</span>
+      </div>
+      <div class="result-card">
+        <span class="result-num">2</span>
+        <span class="result-label">Сфери — житлові та комерційні</span>
+      </div>
+      <div class="result-card">
+        <span class="result-num">100%</span>
+        <span class="result-label">Проєктів здано вчасно</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label">Контакти</p>
+    <h2 class="section-title">Залишити заявку</h2>
+    <div class="divider"></div>
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <h3>Зв'яжіться з нами</h3>
+        <p>Готові обговорити ваш проєкт? Залиште заявку або зв'яжіться з нами напряму — ми відповімо у найближчий час.</p>
+        <div class="contact-links">
+          <a href="tel:+48512238946" class="contact-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.5a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +48 512 238 946
+          </a>
+          <a href="mailto:askistudiopl@gmail.com" class="contact-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            askistudiopl@gmail.com
+          </a>
+        </div>
+        <div class="social-row">
+          <a href="https://www.facebook.com/share/1AxAogNkb4/?mibextid=wwXIfr" target="_blank" class="social-btn">Facebook</a>
+          <a href="https://www.instagram.com/askistudio_pl?igsh=MXJieGcwdXMxZm02dw%3D%3D&utm_source=qr" target="_blank" class="social-btn">Instagram</a>
+        </div>
+      </div>
+      <div class="form-wrap">
+        <p class="form-title">Заповнити форму</p>
+        <div class="form-group">
+          <label>Ваше ім'я</label>
+          <input type="text" placeholder="Як до вас звертатись?">
+        </div>
+        <div class="form-group">
+          <label>Номер телефону</label>
+          <input type="tel" placeholder="+48 ...">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Деталі проєкту</label>
+          <textarea placeholder="Розкажіть про ваш об'єкт та побажання..."></textarea>
+        </div>
+        <button class="form-submit" onclick="alert('Дякуємо! Ми зв\'яжемось з вами найближчим часом.')">Надіслати заявку</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <p class="section-label">FAQ</p>
+    <h2 class="section-title">Часті запитання</h2>
+    <div class="divider"></div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>Скільки коштує ремонт приміщення?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><p>Вартість залежить від площі, стану приміщення, обраних матеріалів та обсягу робіт. Після безкоштовної консультації ми надамо точний кошторис з фіксованою ціною без прихованих доплат.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>Скільки часу займає ремонт?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><p>Терміни визначаються обсягом робіт. Для стандартної квартири це зазвичай 6–12 тижнів. Ми складаємо чіткий графік та суворо його дотримуємось.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>Чи можна замовити тільки частину робіт?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><p>Так, ми можемо виконати окремі види робіт — наприклад, лише оздоблення стін, підлоги або сантехнічні роботи. Уточніть ваші потреби під час консультації.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>Ви працюєте по всій Польщі?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><p>Так, ми реалізовуємо проєкти по всій Польщі. Зв'яжіться з нами, щоб дізнатись деталі щодо вашого регіону.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>Які гарантії ви надаєте?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><p>Ми надаємо гарантію на всі виконані роботи. Умови гарантійного обслуговування прописуються у договорі перед початком робіт.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>Як розпочати співпрацю?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><p>Залиште заявку через форму на сайті або зателефонуйте нам. Ми призначимо безкоштовну консультацію та обговоримо всі деталі вашого проєкту.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 2L32 10V26L18 34L4 26V10L18 2Z" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+        <path d="M14 16H22M14 20H20" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span class="footer-logo-text">ASKI STUDIO</span>
+    </div>
+    <div class="footer-links">
+      <a href="#services">Послуги</a>
+      <a href="#how">Процес</a>
+      <a href="#contact">Контакти</a>
+    </div>
+    <span class="footer-copy">© 2024 Aski Studio. Усі права захищені.</span>
+  </div>
+</footer>
+
+<script>
+function toggleFaq(btn){
+  const item=btn.parentElement;
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!isOpen)item.classList.add('open');
+}
+</script>
+</body>
+</html>
